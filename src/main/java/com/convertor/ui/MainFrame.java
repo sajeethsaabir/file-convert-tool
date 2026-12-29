@@ -72,7 +72,7 @@ public class MainFrame extends JFrame {
                 SecurityValidator.extMd(), SecurityValidator.extDocx(),
                 (in, out, progress) -> {
                     progress.accept(10);
-                    String md = new String(in.readAllBytes());
+                    String md = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
                     progress.accept(30);
                     try (OutputStream os = Files.newOutputStream(out)) {
                         new MarkdownToDocx().convert(md, os);
@@ -83,7 +83,7 @@ public class MainFrame extends JFrame {
                 SecurityValidator.extMd(), SecurityValidator.extPdf(),
                 (in, out, progress) -> {
                     progress.accept(10);
-                    String md = new String(in.readAllBytes());
+                    String md = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
                     progress.accept(30);
                     try (OutputStream os = Files.newOutputStream(out)) {
                         new MarkdownToPdf().convert(md, os);

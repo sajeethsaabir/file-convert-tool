@@ -90,18 +90,30 @@ public final class SecurityValidator {
     public static Path validateOutputFile(String pathStr, Set<String> allowedExtensions) {
         Path path = validatePath(pathStr, allowedExtensions);
 
-        try {
-            path = path.toRealPath();
-        } catch (IOException e) {
-            throw new SecurityException("Cannot resolve real path for output: " + path);
-        }
-
         Path parent = path.getParent();
-        if (parent != null && !Files.exists(parent)) {
+        if (parent == null) {
+            throw new SecurityException("Output path has no parent directory: " + path);
+        }
+        try {
+            parent = parent.toRealPath();
+        } catch (IOException e) {
+            throw new SecurityException("Cannot resolve output directory (possible symlink issue): " + parent);
+        }
+        if (!Files.exists(parent)) {
             throw new SecurityException("Output directory does not exist: " + parent);
         }
-        if (parent != null && !Files.isWritable(parent)) {
+        if (!Files.isWritable(parent)) {
             throw new SecurityException("Output directory is not writable: " + parent);
+        }
+        // Resolve against the real parent so symlinks in the directory are not bypassed,
+        // but do not require the output file itself to already exist.
+        path = parent.resolve(path.getFileName());
+        if (Files.exists(path)) {
+            try {
+                path = path.toRealPath();
+            } catch (IOException e) {
+                throw new SecurityException("Cannot resolve real path for existing output: " + path);
+            }
         }
         return path;
     }
