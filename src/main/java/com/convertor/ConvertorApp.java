@@ -34,7 +34,7 @@ public class ConvertorApp {
                     Path outPath = SecurityValidator.validateOutputFile(output, SecurityValidator.extMd());
                     try (InputStream is = SecurityValidator.validateDocxMagicBytes(Files.newInputStream(inPath))) {
                         String result = new DocxToMarkdown().convert(is);
-                        Files.writeString(outPath, result);
+                        Files.writeString(outPath, result, java.nio.charset.StandardCharsets.UTF_8);
                     }
                 }
                 case "pdf2md" -> {
@@ -42,7 +42,7 @@ public class ConvertorApp {
                     Path outPath = SecurityValidator.validateOutputFile(output, SecurityValidator.extMd());
                     try (InputStream is = SecurityValidator.validatePdfMagicBytes(Files.newInputStream(inPath))) {
                         String result = new PdfToMarkdown().convert(is);
-                        Files.writeString(outPath, result);
+                        Files.writeString(outPath, result, java.nio.charset.StandardCharsets.UTF_8);
                     }
                 }
                 case "md2docx" -> {

@@ -52,7 +52,7 @@ public class MainFrame extends JFrame {
                         progress.accept(30);
                         String result = new DocxToMarkdown().convert(validated);
                         progress.accept(60);
-                        Files.writeString(out, result);
+                        Files.writeString(out, result, java.nio.charset.StandardCharsets.UTF_8);
                         progress.accept(100);
                     }
                 }));
@@ -64,7 +64,7 @@ public class MainFrame extends JFrame {
                         progress.accept(30);
                         String result = new PdfToMarkdown().convert(validated);
                         progress.accept(60);
-                        Files.writeString(out, result);
+                        Files.writeString(out, result, java.nio.charset.StandardCharsets.UTF_8);
                         progress.accept(100);
                     }
                 }));
