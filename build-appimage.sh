@@ -22,14 +22,10 @@ exec java -jar "$(dirname "$0")/convertor-tool.jar" "$@"
 EOF
 chmod +x "$APPDIR/usr/bin/${APP}"
 
-cp flatpak-pkg/com.convertor.ConvertorTool.desktop "$APPDIR/${APP}.desktop" 2>/dev/null || true
 cp flatpak-pkg/com.convertor.ConvertorTool.svg "$APPDIR/${APP}.svg" 2>/dev/null || true
-cp "$APPDIR/${APP}.desktop" "$APPDIR/usr/share/applications/" 2>/dev/null || true
 cp "$APPDIR/${APP}.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/" 2>/dev/null || true
 
-# Ensure a desktop entry exists
-if [ ! -f "$APPDIR/${APP}.desktop" ]; then
-  cat > "$APPDIR/${APP}.desktop" <<EOF
+cat > "$APPDIR/${APP}.desktop" <<EOF
 [Desktop Entry]
 Name=Document Convertor Tool
 Exec=${APP}
@@ -37,7 +33,7 @@ Icon=${APP}
 Type=Application
 Categories=Utility;
 EOF
-fi
+cp "$APPDIR/${APP}.desktop" "$APPDIR/usr/share/applications/" 2>/dev/null || true
 
 # Download appimagetool if needed
 if ! command -v appimagetool >/dev/null 2>&1; then
