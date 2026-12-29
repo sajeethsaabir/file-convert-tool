@@ -49,6 +49,6 @@ else
   APPIMAGETOOL=appimagetool
 fi
 
-ARCH="$(uname -m)" APPIMAGETOOL_ARCH="$ARCH" "$APPIMAGETOOL" "$APPDIR" "${APP}-${VERSION}-${ARCH}.AppImage"
+ARCH="$(uname -m)" APPIMAGETOOL_ARCH="$ARCH" APPIMAGE_EXTRACT_AND_RUN=1 "$APPIMAGETOOL" "$APPDIR" "${APP}-${VERSION}-${ARCH}.AppImage"
 
 echo "Built ${APP}-${VERSION}-${ARCH}.AppImage"
