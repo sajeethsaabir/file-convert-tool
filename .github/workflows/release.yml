@@ -57,8 +57,8 @@ jobs:
            flatpak build-bundle repo convertor-tool-0.1.4.1-1.x86_64.flatpak \
              com.convertor.ConvertorTool 2>&1
 
-  - name: Build AppImage
-    run: ./build-appimage.sh
+      - name: Build AppImage
+        run: ./build-appimage.sh
 
   - name: Extract version from tag
         id: get_version
@@ -75,4 +75,5 @@ jobs:
             convertor-tool-*.rpm
              convertor-tool-*.pkg.tar.zst
              convertor-tool-*.flatpak
+             convertor-tool-*.AppImage
              convertor-tool-*.AppImage
