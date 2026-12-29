@@ -16,7 +16,7 @@ A Java-based document converter that transforms files between Markdown, DOCX, an
 ```bash
 mvn clean package
 ```
-The shaded JAR is produced at `target/convertor-tool-1.0.0.jar`.
+The shaded JAR is produced at `target/convertor-tool-0.1.4.jar`.
 
 ## Usage
 

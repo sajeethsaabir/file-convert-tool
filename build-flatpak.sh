@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 echo "Building JAR..."
 mvn package -q -DskipTests
 
-VERSION="1.0.0"
+VERSION="0.1.4"
 NAME="convertor-tool"
 JAR="target/${NAME}-${VERSION}.jar"
 FLATPAK_DIR="flatpak-pkg"

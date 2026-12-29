@@ -2,7 +2,7 @@
 %global __brp_mangle_shebangs 0
 
 Name: convertor-tool
-Version: 1.0.0
+Version: 0.1.4
 Release: 1%{?dist}
 Summary: Bi-directional document converter
 
@@ -46,5 +46,5 @@ update-desktop-database -q 2>/dev/null || :
 %doc %{_docdir}/%{name}/copyright
 
 %changelog
-* Sun Jul 26 2026 Convertor Tool Team <convertor-tool@example.com> - 1.0.0-1
+* Sun Jul 26 2026 Convertor Tool Team <convertor-tool@example.com> - 0.1.4-1
 - Initial RPM package

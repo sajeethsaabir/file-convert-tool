@@ -1,7 +1,7 @@
 # Maintainer: Convertor Tool Team
 
 pkgname=convertor-tool
-pkgver=1.0.0
+pkgver=0.1.4
 pkgrel=1
 pkgdesc='Bi-directional document converter between DOCX, PDF, and Markdown formats'
 arch=('any')

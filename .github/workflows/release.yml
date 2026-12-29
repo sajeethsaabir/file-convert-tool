@@ -42,7 +42,7 @@ jobs:
 
       - name: Prepare Flatpak sources
         run: |
-          cp target/convertor-tool-1.0.0.jar flatpak-pkg/convertor-tool.jar
+          cp target/convertor-tool-0.1.4.jar flatpak-pkg/convertor-tool.jar
 
       - name: Install Flatpak dependencies
         run: |
@@ -54,7 +54,7 @@ jobs:
         run: |
           flatpak-builder --repo=repo --force-clean --install-deps-from=flathub --user \
             build flatpak-pkg/com.convertor.ConvertorTool.yml 2>&1
-          flatpak build-bundle repo convertor-tool-1.0.0-1.x86_64.flatpak \
+          flatpak build-bundle repo convertor-tool-0.1.4-1.x86_64.flatpak \
             com.convertor.ConvertorTool 2>&1
 
       - name: Extract version from tag
