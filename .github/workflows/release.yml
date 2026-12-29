@@ -54,10 +54,13 @@ jobs:
         run: |
           flatpak-builder --repo=repo --force-clean --install-deps-from=flathub --user \
             build flatpak-pkg/com.convertor.ConvertorTool.yml 2>&1
-          flatpak build-bundle repo convertor-tool-0.1.4-1.x86_64.flatpak \
-            com.convertor.ConvertorTool 2>&1
+           flatpak build-bundle repo convertor-tool-0.1.4-1.x86_64.flatpak \
+             com.convertor.ConvertorTool 2>&1
 
-      - name: Extract version from tag
+  - name: Build AppImage
+    run: ./build-appimage.sh
+
+  - name: Extract version from tag
         id: get_version
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
@@ -70,5 +73,6 @@ jobs:
           files: |
             convertor-tool_*.deb
             convertor-tool-*.rpm
-            convertor-tool-*.pkg.tar.zst
-            convertor-tool-*.flatpak
+             convertor-tool-*.pkg.tar.zst
+             convertor-tool-*.flatpak
+             convertor-tool-*.AppImage
