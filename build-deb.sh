@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 echo "Building JAR..."
 mvn package -q -DskipTests
 
-VERSION="0.1.4"
+VERSION="0.1.4.1"
 PKG_DIR="debian-pkg"
 JAR="target/convertor-tool-${VERSION}.jar"
 
@@ -19,7 +19,7 @@ install -D -m 644 "$JAR" "$PKG_DIR/usr/share/convertor-tool/convertor-tool.jar"
 echo "Creating man page..."
 mkdir -p "$PKG_DIR/usr/share/man/man1"
 cat > /tmp/convertor-tool.1 << 'MANEOF'
-.TH CONVERTOR-TOOL 1 "2026-07-22" "0.1.4" "User Commands"
+.TH CONVERTOR-TOOL 1 "2026-07-22" "0.1.4.1" "User Commands"
 .SH NAME
 convertor-tool \- Convert between DOCX, PDF, and Markdown
 .SH SYNOPSIS

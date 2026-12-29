@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${1:-0.1.4}"
+VERSION="${1:-0.1.4.1}"
 APP="convertor-tool"
 JAR="target/${APP}-${VERSION}.jar"
 APPDIR="AppDir"
